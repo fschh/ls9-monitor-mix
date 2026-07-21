@@ -75,7 +75,7 @@ Control Change Table or NRPN setup required on the console itself.
 ## Installation
 
 ```bash
-git clone <this-repo-url>
+git clone <https://github.com/nicoampli/ls9-monitor-mix>
 cd ls9-monitor-mixer
 npm install
 npm run list-midi     # confirms the LS9's MIDI output port is visible
