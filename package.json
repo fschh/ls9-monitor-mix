@@ -1,0 +1,16 @@
+{
+  "name": "ls9-monitor-mixer",
+  "version": "1.0.0",
+  "description": "Web app letting each musician control their own headphone (monitor) mix on a Yamaha LS9, via MIDI Control Change over the Network-MIDI Driver.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "list-midi": "node list-midi-ports.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0",
+    "easymidi": "^3.1.0"
+  }
+}
