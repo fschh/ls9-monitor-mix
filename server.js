@@ -573,7 +573,7 @@ function rebuildBusLookup() {
 function handleIncomingSysexFrame(bytes) {
   // Expected format (send level): F0 43 10 3E 12 01 00 43 00 BUS 00 CH 00 00 00 MSB LSB F7
   if (bytes.length !== 18) return;
-  if (bytes[0] !== 0xf0 || bytes[1] !== 0x43 || bytes[4] !== 0x12) return;
+  if (bytes[0] !== 0xf0 || bytes[1] !== 0x43 || bytes[4] !== 0x11) return;
   if (bytes[5] !== 0x01 || bytes[6] !== 0x00 || bytes[7] !== 0x42) return; // PARAM = send level only for now
 
   const bus = bytes[9];
