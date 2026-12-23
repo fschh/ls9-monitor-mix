@@ -4,7 +4,7 @@
 
 A free, open-source, self-hosted web app that lets every musician control
 their own personal headphone monitor mix from their phone or tablet — for
-the Yamaha LS9 (and likely M7CL, same MIDI implementation family).
+the Yamaha LS9 (tested on LS9-16 and LS9-32). The M7CL has a similar MIDI implementation and may work, but it is **untested**: SysEx captures from an M7CL are welcome (see Contributing).
 
 Each musician opens a page on their own device and adjusts the send level
 of every input channel into their dedicated MIX bus, plus mute — no app
