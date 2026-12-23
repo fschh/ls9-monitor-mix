@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Headphone Mix</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header><h1>Choose your mix</h1></header>
+<main class="list" id="list"></main>
+<p style="text-align:center"><a href="/admin.html" style="color:#9aa0aa;font-size:13px">Configuration</a></p>
+<script>
+fetch('/api/mixes').then(r => r.json()).then(mixes => {
+  const list = document.getElementById('list');
+  mixes.forEach(m => {
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = `/mix.html?mix=${encodeURIComponent(m.slug)}`;
+    a.textContent = m.musicianName;
+    list.appendChild(a);
+  });
+});
+</script>
+</body>
+</html>
