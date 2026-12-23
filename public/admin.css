@@ -6,7 +6,7 @@
 .back-link:hover { color: #f2f2f2; }
 
 main.admin {
-  max-width: 720px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -67,6 +67,7 @@ main.admin {
   margin-bottom: 14px;
 }
 .mix-fields label { margin-bottom: 0; }
+.quick-mix-fields { grid-template-columns: minmax(220px, 1fr); }
 
 .channels-table {
   width: 100%;
@@ -103,7 +104,7 @@ main.admin {
 .channels-table td:nth-child(1) { width: 40px; text-align: center; }
 .channels-table td:nth-child(2) { width: 50px; text-align: center; }
 .channels-table td:nth-child(4) { width: 140px; }
-.channels-table td:last-child { width: 36px; }
+.channels-table td:last-child { width: auto; }
 .channels-table .ch-visible {
   width: 18px;
   height: 18px;
@@ -117,6 +118,15 @@ main.admin {
   border-radius: 5px;
   background: none;
   cursor: pointer;
+}
+.migration-warning {
+  padding: 10px 12px;
+  border: 1px solid #8a6532;
+  border-radius: 6px;
+  color: #ffd58a;
+  background: #302719;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .secondary-btn {

@@ -3,20 +3,13 @@ const midiIntervalInput = document.getElementById('midi-interval');
 const midiMidioxLogInput = document.getElementById('midi-midiox-log');
 const midiListenPortInput = document.getElementById('midi-listen-port');
 const mixesContainer = document.getElementById('mixes-container');
+const channelsBody = document.getElementById('channels-body');
 const mixTemplate = document.getElementById('mix-template');
 const channelRowTemplate = document.getElementById('channel-row-template');
 const saveStatus = document.getElementById('save-status');
 const quickMixCountInput = document.getElementById('quick-mix-count');
-const quickChannelCountInput = document.getElementById('quick-channel-count');
+const migrationWarning = document.getElementById('migration-warning');
 
-let channelIdCounter = 0;
-function nextChannelId() {
-  channelIdCounter += 1;
-  return `ch${Date.now()}${channelIdCounter}`;
-}
-
-// Cyclic palette so auto-generated channels are already visually
-// distinguishable, instead of all being the same color.
 const DEFAULT_PALETTE = [
   '#e05252', '#e0954f', '#dbc94a', '#7fbf5f', '#4fbf9f',
   '#4f9fe0', '#6f7fe0', '#9f5fd0', '#d05fa0', '#8a8a8a',
@@ -25,24 +18,15 @@ function defaultColorFor(index) {
   return DEFAULT_PALETTE[(index - 1) % DEFAULT_PALETTE.length];
 }
 
-function addChannelRow(tbody, channel, indexForColor) {
+function addChannelRow(channel, channelNumber) {
   const row = channelRowTemplate.content.cloneNode(true);
   const tr = row.querySelector('tr');
-  tr.dataset.id = channel && channel.id ? channel.id : nextChannelId();
-  row.querySelector('.ch-color').value = (channel && channel.color) || defaultColorFor(indexForColor || 1);
-  row.querySelector('.ch-visible').checked = channel ? channel.visible !== false : true;
-  row.querySelector('.ch-label').value = channel ? channel.label : '';
-  row.querySelector('.ch-channelNumber').value = channel ? channel.channelNumber : '';
-  row.querySelector('.remove-channel-btn').addEventListener('click', () => tr.remove());
-  tbody.appendChild(row);
-}
-
-function makeChannelScaffold(count) {
-  const channels = [];
-  for (let n = 1; n <= count; n++) {
-    channels.push({ id: `ch${n}`, label: `Channel ${n}`, channelNumber: n, visible: true, color: defaultColorFor(n) });
-  }
-  return channels;
+  tr.dataset.id = `ch${channelNumber}`;
+  row.querySelector('.ch-color').value = channel.color || defaultColorFor(channelNumber);
+  row.querySelector('.ch-visible').checked = channel.visible === true;
+  row.querySelector('.ch-label').value = channel.label || `Channel ${channelNumber}`;
+  row.querySelector('.ch-channel-number').textContent = channelNumber;
+  channelsBody.appendChild(row);
 }
 
 function addMixPanel(mix) {
@@ -55,17 +39,8 @@ function addMixPanel(mix) {
   panel.querySelector('.mix-mixNumber').value = mix ? mix.mixNumber : '';
   panel.querySelector('.mix-busOverride').value = mix && mix.busOverride !== undefined ? mix.busOverride : '';
 
-  const tbody = panel.querySelector('.channels-body');
-  if (mix && mix.channels) {
-    mix.channels.forEach((ch, i) => addChannelRow(tbody, ch, i + 1));
-  }
-
-  panel.querySelector('.add-channel-btn').addEventListener('click', () => {
-    const count = tbody.querySelectorAll('tr').length;
-    addChannelRow(tbody, null, count + 1);
-  });
   panel.querySelector('.remove-mix-btn').addEventListener('click', () => {
-    if (confirm('Delete this mix and all its channels?')) panel.remove();
+    if (confirm('Delete this mix?')) panel.remove();
   });
 
   mixesContainer.appendChild(node);
@@ -79,7 +54,12 @@ async function load() {
   midiIntervalInput.value = data.midi.minSendIntervalMs;
   midiMidioxLogInput.value = data.midi.midioxLogPath || '';
   midiListenPortInput.value = data.midi.consoleListenPortName || '';
+  data.channels.forEach((channel) => addChannelRow(channel, channel.channelNumber));
   data.mixes.forEach(addMixPanel);
+  if (data.migrationWarnings && data.migrationWarnings.length) {
+    migrationWarning.textContent = `Legacy config needs review: ${data.migrationWarnings.join(' ')}`;
+    migrationWarning.hidden = false;
+  }
   renderLinksList(data.mixes);
 }
 
@@ -110,48 +90,31 @@ function renderLinksList(mixes) {
 }
 
 document.getElementById('add-mix-btn').addEventListener('click', () => {
-  addMixPanel({ slug: '', musicianName: '', mixNumber: '', channels: makeChannelScaffold(Number(quickChannelCountInput.value) || 32) });
+  addMixPanel({ slug: '', musicianName: '', mixNumber: '' });
 });
 
 document.getElementById('quick-add-mixes-btn').addEventListener('click', () => {
   const target = Math.max(1, Math.min(16, Number(quickMixCountInput.value) || 1));
   const current = mixesContainer.querySelectorAll('.mix-panel').length;
-  const channelCount = Number(quickChannelCountInput.value) || 32;
   for (let i = current + 1; i <= target; i++) {
     addMixPanel({
       slug: `musician-${i}`,
       musicianName: `Musician ${i}`,
       mixNumber: i,
-      channels: makeChannelScaffold(channelCount),
     });
   }
 });
 
-document.getElementById('quick-add-channels-btn').addEventListener('click', () => {
-  const target = Math.max(1, Math.min(64, Number(quickChannelCountInput.value) || 1));
-  mixesContainer.querySelectorAll('.mix-panel').forEach((panel) => {
-    const tbody = panel.querySelector('.channels-body');
-    const existingNumbers = new Set(
-      Array.from(tbody.querySelectorAll('.ch-channelNumber')).map((input) => Number(input.value))
-    );
-    for (let n = 1; n <= target; n++) {
-      if (!existingNumbers.has(n)) {
-        addChannelRow(tbody, { label: `Channel ${n}`, channelNumber: n, visible: true, color: defaultColorFor(n) }, n);
-      }
-    }
-  });
-});
-
 function collectPayload() {
-  const mixes = Array.from(mixesContainer.querySelectorAll('.mix-panel')).map((panel) => {
-    const channels = Array.from(panel.querySelectorAll('.channels-body tr')).map((tr) => ({
-      id: tr.dataset.id,
-      color: tr.querySelector('.ch-color').value,
-      visible: tr.querySelector('.ch-visible').checked,
-      label: tr.querySelector('.ch-label').value.trim(),
-      channelNumber: Number(tr.querySelector('.ch-channelNumber').value),
-    }));
+  const channels = Array.from(channelsBody.querySelectorAll('tr')).map((tr, index) => ({
+    id: tr.dataset.id,
+    color: tr.querySelector('.ch-color').value,
+    visible: tr.querySelector('.ch-visible').checked,
+    label: tr.querySelector('.ch-label').value.trim(),
+    channelNumber: index + 1,
+  }));
 
+  const mixes = Array.from(mixesContainer.querySelectorAll('.mix-panel')).map((panel) => {
     const busOverrideRaw = panel.querySelector('.mix-busOverride').value.trim();
 
     return {
@@ -159,7 +122,6 @@ function collectPayload() {
       musicianName: panel.querySelector('.mix-musicianName').value.trim(),
       mixNumber: Number(panel.querySelector('.mix-mixNumber').value),
       ...(busOverrideRaw !== '' ? { busOverride: Number(busOverrideRaw) } : {}),
-      channels,
     };
   });
 
@@ -170,6 +132,7 @@ function collectPayload() {
       midioxLogPath: midiMidioxLogInput.value.trim(),
       consoleListenPortName: midiListenPortInput.value.trim(),
     },
+    channels,
     mixes,
   };
 }
@@ -187,7 +150,7 @@ document.getElementById('save-btn').addEventListener('click', async () => {
     });
     const data = await res.json();
     if (data.ok) {
-      saveStatus.textContent = 'Saved. Changes are applied immediately.';
+      saveStatus.textContent = 'Saved. Open musician pages are reloading with the updated configuration.';
       saveStatus.className = 'ok';
       renderLinksList(payload.mixes);
     } else {
@@ -247,8 +210,11 @@ document.getElementById('import-input').addEventListener('change', async (evt) =
     });
     const result = await res.json();
     if (result.ok) {
-      statusEl.textContent = 'Config imported. Reloading...';
-      setTimeout(() => location.reload(), 800);
+      const warnings = result.migrationWarnings || [];
+      statusEl.textContent = warnings.length
+        ? `Config imported with migration notes: ${warnings.join(' ')} Reloading...`
+        : 'Config imported. Reloading...';
+      setTimeout(() => location.reload(), warnings.length ? 3500 : 800);
     } else {
       statusEl.textContent = (result.errors || ['Unknown error.']).join(' / ');
     }

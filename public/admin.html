@@ -46,21 +46,28 @@
 
   <section class="panel" id="quick-settings-panel">
     <h2>Quick settings</h2>
-    <p class="hint">These buttons ADD what's missing - they never delete an existing mix or channel. Remove extras by hand if you need fewer.</p>
-    <div class="mix-fields">
+    <p class="hint">Add missing mixes without changing existing ones. Configure the shared channel list below once for all mixes.</p>
+    <div class="mix-fields quick-mix-fields">
       <label>
         Number of mixes to manage (1-16)
         <input type="number" id="quick-mix-count" min="1" max="16" value="6" />
       </label>
-      <label>
-        Channels per mix
-        <input type="number" id="quick-channel-count" min="1" max="64" value="32" />
-      </label>
     </div>
     <div class="quick-actions">
       <button type="button" id="quick-add-mixes-btn" class="secondary-btn">Add missing mixes</button>
-      <button type="button" id="quick-add-channels-btn" class="secondary-btn">Add missing channels (all mixes)</button>
     </div>
+  </section>
+
+  <section class="panel" id="channels-panel">
+    <h2>Shared channels (1-48)</h2>
+    <p class="hint">Names, colors and visibility are shared by every mix. Uncheck a channel to hide it on all musician pages.</p>
+    <p id="migration-warning" class="migration-warning" hidden></p>
+    <table class="channels-table">
+      <thead>
+        <tr><th></th><th>Show</th><th>Display name</th><th>Console channel</th></tr>
+      </thead>
+      <tbody id="channels-body"></tbody>
+    </table>
   </section>
 
   <section id="mixes-container"></section>
@@ -110,13 +117,6 @@
         <input type="number" class="mix-busOverride" min="0" max="127" />
       </label>
     </div>
-    <table class="channels-table">
-      <thead>
-        <tr><th></th><th>Visible</th><th>Display name</th><th>Console channel number</th><th></th></tr>
-      </thead>
-      <tbody class="channels-body"></tbody>
-    </table>
-    <button type="button" class="secondary-btn add-channel-btn">+ Add a channel</button>
   </section>
 </template>
 
@@ -125,8 +125,7 @@
     <td><input type="color" class="ch-color" /></td>
     <td class="ch-visible-cell"><input type="checkbox" class="ch-visible" /></td>
     <td><input type="text" class="ch-label" placeholder="Kick drum" /></td>
-    <td><input type="number" class="ch-channelNumber" min="1" /></td>
-    <td><button type="button" class="danger-btn remove-channel-btn">&times;</button></td>
+    <td class="ch-channel-number"></td>
   </tr>
 </template>
 

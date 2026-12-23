@@ -20,34 +20,28 @@ MIDI reelle (merci MIDI-OX).
 ## Configuration des musiciens et de leurs voies
 
 Le fichier fourni est **pre-rempli avec 6 musiciens** (`Musicien 1` a
-`Musicien 6`, bus MIX 1 a 6 par defaut) et **32 voies chacun** (`Voie 1` a
-`Voie 32`, deja associees au bon numero de voie console), toutes marquees
-**visibles** au depart. Le but : tu n'as qu'a decocher les voies qui ne
-concernent PAS chaque musicien (plus rapide que de tout cocher une par
-une), et renommer celles qui restent.
+`Musicien 6`, bus MIX 1 a 6 par defaut) et une liste commune de 48 voies.
+Les voies 1 a 32 sont visibles au depart; les voies 33 a 48 sont disponibles
+mais masquees.
 
 Deux facons de faire, au choix :
 
 **Interface web (recommande)** : une fois le serveur lance, ouvre
 `http://localhost:8080/admin.html` (ou depuis un autre appareil du reseau,
-`http://<IP-de-ce-PC>:8080/admin.html`). Pour chaque musicien :
+`http://<IP-de-ce-PC>:8080/admin.html`).
 
-1. Ajuste le nom, le slug et le numero de bus MIX si besoin
-2. Dans la liste de ses 32 voies, decoche **Visible** pour celles qui ne
-   doivent PAS apparaitre sur son telephone (les autres restent visibles
-   par defaut)
-3. Renomme les voies qui restent visibles (`Voie 5` -> `Grosse caisse`, etc.)
-4. **Enregistrer** - applique immediatement, pas besoin de redemarrer
+1. Ajuste le nom, le slug et le numero de bus MIX de chaque musicien si besoin
+2. Dans **Shared channels**, choisis une seule fois les voies a afficher et
+   renomme-les (`Channel 5` -> `Grosse caisse`, etc.)
+3. **Save** - noms et selection s'appliquent a tous les mix; les pages
+   musiciens deja ouvertes se rechargent automatiquement
 
 Tu peux aussi ajouter un musicien supplementaire (`+ Ajouter un musicien`) :
-il arrive avec les memes 32 voies pre-numerotees, deja toutes visibles.
+il utilise automatiquement la meme liste de voies que les autres.
 
-**Reglages rapides** (en haut de la page admin) : ajuste "Nombre de mix" et
-"Voies par mix", puis clique sur les boutons pour completer ce qui manque.
-Ces boutons n'ajoutent que ce qui n'existe pas encore - ils ne suppriment
-jamais de mix ou de voie deja configuree, meme si tu baisses les chiffres
-(retire les lignes en trop a la main si besoin). Teste et fonctionnel
-jusqu'a 64 voies par mix.
+**Reglages rapides** (en haut de la page admin) : ajuste "Nombre de mix",
+puis clique sur le bouton pour ajouter ceux qui manquent. Il ne supprime
+jamais de mix deja configure.
 
 **Couleur par voie** : chaque voie a un selecteur de couleur (pastille a
 gauche de la ligne). Purement visuel, ca n'affecte rien au protocole -
@@ -58,6 +52,8 @@ appliquee automatiquement aux voies generees, modifiable a volonte.
 **Edition manuelle de `config.json`** : ouvre le fichier directement.
 
 - `midi.outputPortName` / `minSendIntervalMs` : reglages MIDI, voir plus bas
+- `channels` : une entree commune par voie 1 a 48, avec `label` (nom affiche),
+  `channelNumber`, `visible` (affichage sur tous les mix) et `color`
 - `mixes` : un objet par musicien, avec :
   - `slug` : utilise dans l'URL (`/mix.html?mix=slug`)
   - `musicianName` : affiche en haut de sa page
@@ -67,11 +63,6 @@ appliquee automatiquement aux voies generees, modifiable a volonte.
   - `busOverride` (optionnel, rare) : force une adresse MIDI precise si
     jamais un bus particulier ne suit pas la formule standard (voir plus
     bas) - inutile dans la grande majorite des cas.
-  - `channels` : une entree par voie, avec `id` (libre), `label` (nom
-    affiche), `channelNumber` (le numero de la voie sur la console, 1
-    pour CH1, 2 pour CH2, etc.) et `visible` (`true`/`false` - les voies
-    absentes de ce champ sont considerees visibles, pour rester compatible
-    avec d'anciennes configs qui n'avaient pas ce champ).
 
 ## Installation et lancement
 

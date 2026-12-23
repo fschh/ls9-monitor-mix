@@ -54,6 +54,10 @@ function connect() {
   ws.onerror = () => ws.close();
   ws.onmessage = (evt) => {
     const msg = JSON.parse(evt.data);
+    if (msg.type === 'reload') {
+      location.reload();
+      return;
+    }
     if (msg.type === 'announcement') {
       setAnnouncement(msg.text);
       return;

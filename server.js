@@ -7,12 +7,111 @@ const easymidi = require('easymidi');
 const { watchMidiOxLog } = require('./midiox-log-watcher');
 
 const CONFIG_PATH = path.join(__dirname, 'config.json');
+const MAX_CHANNELS = 48;
+const DEFAULT_CHANNEL_COLORS = [
+  '#e05252', '#e0954f', '#dbc94a', '#7fbf5f', '#4fbf9f',
+  '#4f9fe0', '#6f7fe0', '#9f5fd0', '#d05fa0', '#8a8a8a',
+];
 
 function loadConfig() {
   return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 }
 
+function defaultChannel(channelNumber) {
+  return {
+    id: `ch${channelNumber}`,
+    label: `Channel ${channelNumber}`,
+    channelNumber,
+    visible: false,
+    color: DEFAULT_CHANNEL_COLORS[(channelNumber - 1) % DEFAULT_CHANNEL_COLORS.length],
+  };
+}
+
+function legacyChannelGroups(mixes) {
+  const groups = new Map();
+  for (const mix of mixes || []) {
+    for (const channel of (mix && mix.channels) || []) {
+      const channelNumber = Number(channel.channelNumber);
+      if (!Number.isInteger(channelNumber) || channelNumber < 1 || channelNumber > MAX_CHANNELS) continue;
+      if (!groups.has(channelNumber)) groups.set(channelNumber, []);
+      groups.get(channelNumber).push(channel);
+    }
+  }
+  return groups;
+}
+
+function channelsFromLegacyMixes(mixes) {
+  const groups = legacyChannelGroups(mixes);
+  return Array.from({ length: MAX_CHANNELS }, (_, index) => {
+    const channelNumber = index + 1;
+    const entries = groups.get(channelNumber) || [];
+    const first = entries[0] || {};
+    return {
+      ...defaultChannel(channelNumber),
+      ...first,
+      id: `ch${channelNumber}`,
+      channelNumber,
+      visible: Boolean(mixes && mixes.length) &&
+        mixes.every((mix) => ((mix && mix.channels) || []).some((channel) =>
+          Number(channel.channelNumber) === channelNumber && channel.visible !== false
+        )),
+    };
+  });
+}
+
+function normalizeChannels(input) {
+  const byNumber = new Map();
+  for (const channel of input) {
+    const channelNumber = Number(channel.channelNumber);
+    if (Number.isInteger(channelNumber) && channelNumber >= 1 && channelNumber <= MAX_CHANNELS && !byNumber.has(channelNumber)) {
+      byNumber.set(channelNumber, channel);
+    }
+  }
+  return Array.from({ length: MAX_CHANNELS }, (_, index) => {
+    const channelNumber = index + 1;
+    const channel = byNumber.get(channelNumber) || {};
+    return {
+      id: `ch${channelNumber}`,
+      label: typeof channel.label === 'string' && channel.label.trim()
+        ? channel.label.trim()
+        : `Channel ${channelNumber}`,
+      channelNumber,
+      visible: channel.visible === true,
+      color: typeof channel.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(channel.color)
+        ? channel.color
+        : DEFAULT_CHANNEL_COLORS[index % DEFAULT_CHANNEL_COLORS.length],
+    };
+  });
+}
+
+function legacyMigrationWarnings(mixes) {
+  const groups = legacyChannelGroups(mixes);
+  const conflicts = [];
+  for (const [channelNumber, entries] of groups) {
+    const signatures = new Set(entries.map((channel) => JSON.stringify({
+      label: channel.label,
+      color: channel.color,
+      visible: channel.visible !== false,
+    })));
+    if (signatures.size > 1 || entries.length !== mixes.length) conflicts.push(channelNumber);
+  }
+  const warnings = [];
+  if (conflicts.length) {
+    warnings.push(`Channels ${conflicts.join(', ')} differed between mixes; their first-mix names and colors were retained, and visibility is enabled only if every mix had it enabled.`);
+  }
+  if ((mixes || []).some((mix) => ((mix && mix.channels) || []).some((channel) =>
+    Number(channel.channelNumber) > MAX_CHANNELS
+  ))) {
+    warnings.push(`Legacy channels above ${MAX_CHANNELS} are outside the supported range and were not migrated.`);
+  }
+  return warnings;
+}
+
 let config = loadConfig();
+let migrationWarnings = Array.isArray(config.channels) ? [] : legacyMigrationWarnings(config.mixes || []);
+let channels = normalizeChannels(
+  Array.isArray(config.channels) ? config.channels : channelsFromLegacyMixes(config.mixes || [])
+);
 const DEBUG = process.env.LS9_DEBUG === '1';
 
 // ---------------------------------------------------------------------------
@@ -29,8 +128,8 @@ const DEBUG = process.env.LS9_DEBUG === '1';
 //             range of 0 to 1023 (10 bits) based on our captures
 // ---------------------------------------------------------------------------
 
-const SYSEX_HEADER = [0xF0, 0x43, 0x10, 0x3E, 0x12, 0x01, 0x00];
-const PARAM_SEND_LEVEL = 0x43;
+const SYSEX_HEADER = [0xF0, 0x43, 0x10, 0x3E, 0x11, 0x01, 0x00];
+const PARAM_SEND_LEVEL = 0x42;
 const MAX_LEVEL = 1023; // 0 to 1023, upper bound observed in captures
 
 function busByteForMix(mix) {
@@ -206,7 +305,7 @@ app.get('/api/mixes/:slug', (req, res) => {
   res.json({
     slug: mix.slug,
     musicianName: mix.musicianName,
-    channels: mix.channels
+    channels: channels
       .filter((c) => c.visible !== false)
       .map((c) => ({ id: c.id, label: c.label, color: c.color || '#3d7ede', hasMute: true })),
   });
@@ -223,7 +322,9 @@ app.get('/api/admin/config', (req, res) => {
       midioxLogPath: config.midi.midioxLogPath || '',
       consoleListenPortName: config.midi.consoleListenPortName || '',
     },
-    mixes: config.mixes,
+    channels,
+    mixes: config.mixes.map(({ channels: _legacyChannels, ...mix }) => mix),
+    migrationWarnings,
   });
 });
 
@@ -246,8 +347,42 @@ function validateConfigPayload(payload) {
     return errors;
   }
 
+  const submittedChannels = payload.channels === undefined
+    ? channelsFromLegacyMixes(mixes)
+    : payload.channels;
+  if (!Array.isArray(submittedChannels) || submittedChannels.length === 0) {
+    errors.push('At least one channel is required.');
+    return errors;
+  }
+  const seenChannelNumbers = new Set();
+  let hasVisibleChannel = false;
+  for (const channel of submittedChannels) {
+    if (!channel || typeof channel !== 'object') {
+      errors.push('Invalid channel entry.');
+      continue;
+    }
+    const channelNumber = Number(channel.channelNumber);
+    if (!Number.isInteger(channelNumber) || channelNumber < 1 || channelNumber > MAX_CHANNELS) {
+      errors.push(`Invalid channelNumber "${channel.channelNumber}" (must be between 1 and ${MAX_CHANNELS}).`);
+      continue;
+    }
+    if (seenChannelNumbers.has(channelNumber)) {
+      errors.push(`Duplicate channel number: ${channelNumber}.`);
+    }
+    seenChannelNumbers.add(channelNumber);
+    if (!channel.label || typeof channel.label !== 'string' || !channel.label.trim()) {
+      errors.push(`Missing name for channel ${channelNumber}.`);
+    }
+    if (channel.visible === true) hasVisibleChannel = true;
+  }
+  if (!hasVisibleChannel) errors.push('At least one channel must be shown on musician pages.');
+
   const seenSlugs = new Set();
   for (const mix of mixes) {
+    if (!mix || typeof mix !== 'object') {
+      errors.push('Invalid mix entry.');
+      continue;
+    }
     if (!mix.slug || typeof mix.slug !== 'string' || !/^[a-z0-9-]+$/.test(mix.slug)) {
       errors.push(`Invalid slug: "${mix.slug}" (lowercase letters, digits, hyphens only).`);
       continue;
@@ -271,28 +406,6 @@ function validateConfigPayload(payload) {
       }
     }
 
-    if (!Array.isArray(mix.channels) || mix.channels.length === 0) {
-      errors.push(`Mix "${mix.slug}" must have at least one channel.`);
-      continue;
-    }
-    const seenChannelIds = new Set();
-    for (const ch of mix.channels) {
-      if (!ch.id || typeof ch.id !== 'string' || !ch.id.trim()) {
-        errors.push(`Missing channel id in "${mix.slug}".`);
-        continue;
-      }
-      if (seenChannelIds.has(ch.id)) {
-        errors.push(`Duplicate channel id "${ch.id}" in "${mix.slug}".`);
-      }
-      seenChannelIds.add(ch.id);
-      if (!ch.label || typeof ch.label !== 'string' || !ch.label.trim()) {
-        errors.push(`Missing channel name (${ch.id}) in "${mix.slug}".`);
-      }
-      const channelNumber = Number(ch.channelNumber);
-      if (!Number.isInteger(channelNumber) || channelNumber < 1) {
-        errors.push(`Invalid channelNumber for channel "${ch.id}" in "${mix.slug}".`);
-      }
-    }
   }
   return errors;
 }
@@ -303,6 +416,12 @@ app.post('/api/admin/config', (req, res) => {
     return res.status(400).json({ ok: false, errors });
   }
 
+  const importedLegacyWarnings = req.body.channels === undefined
+    ? legacyMigrationWarnings(req.body.mixes)
+    : [];
+  const submittedChannels = req.body.channels === undefined
+    ? channelsFromLegacyMixes(req.body.mixes)
+    : req.body.channels;
   const cleaned = {
     midi: {
       outputPortName: req.body.midi.outputPortName.trim(),
@@ -314,18 +433,12 @@ app.post('/api/admin/config', (req, res) => {
         ? { consoleListenPortName: req.body.midi.consoleListenPortName.trim() }
         : {}),
     },
+    channels: normalizeChannels(submittedChannels),
     mixes: req.body.mixes.map((mix) => {
       const cleanMix = {
         slug: mix.slug.trim(),
         musicianName: mix.musicianName.trim(),
         mixNumber: Number(mix.mixNumber),
-        channels: mix.channels.map((ch) => ({
-          id: ch.id.trim(),
-          label: ch.label.trim(),
-          channelNumber: Number(ch.channelNumber),
-          visible: ch.visible !== false,
-          color: /^#[0-9a-fA-F]{6}$/.test(ch.color) ? ch.color : '#3d7ede',
-        })),
       };
       if (mix.busOverride !== undefined && mix.busOverride !== null && mix.busOverride !== '') {
         cleanMix.busOverride = Number(mix.busOverride);
@@ -346,11 +459,17 @@ app.post('/api/admin/config', (req, res) => {
   config.midi.midioxLogPath = cleaned.midi.midioxLogPath;
   config.midi.consoleListenPortName = cleaned.midi.consoleListenPortName;
   config.mixes = cleaned.mixes;
+  config.channels = cleaned.channels;
+  channels = cleaned.channels;
+  migrationWarnings = [];
+  for (const slug of clientsBySlug.keys()) {
+    broadcast(slug, { type: 'reload' });
+  }
   midiOutPortName = null; // force a reconnect on the next send, with the new port name
   connectMidi();
   startMidiOxWatcherIfConfigured();
 
-  res.json({ ok: true });
+  res.json({ ok: true, migrationWarnings: importedLegacyWarnings });
 });
 
 app.post('/api/admin/announcement', (req, res) => {
@@ -399,8 +518,8 @@ wss.on('connection', (ws, req) => {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
 
-    const channel = mix.channels.find((c) => c.id === msg.channelId);
-    if (!channel) return;
+    const channel = channels.find((c) => c.id === msg.channelId);
+    if (!channel || !channel.visible) return;
     const stateKey = `${slug}:${channel.id}`;
 
     if (msg.type === 'fader' && typeof msg.value === 'number') {
@@ -455,7 +574,7 @@ function handleIncomingSysexFrame(bytes) {
   // Expected format (send level): F0 43 10 3E 12 01 00 43 00 BUS 00 CH 00 00 00 MSB LSB F7
   if (bytes.length !== 18) return;
   if (bytes[0] !== 0xf0 || bytes[1] !== 0x43 || bytes[4] !== 0x12) return;
-  if (bytes[5] !== 0x01 || bytes[6] !== 0x00 || bytes[7] !== 0x43) return; // PARAM = send level only for now
+  if (bytes[5] !== 0x01 || bytes[6] !== 0x00 || bytes[7] !== 0x42) return; // PARAM = send level only for now
 
   const bus = bytes[9];
   const ch = bytes[11];
@@ -463,7 +582,7 @@ function handleIncomingSysexFrame(bytes) {
 
   const mix = busToMixLookup.get(bus);
   if (!mix) return;
-  const channel = mix.channels.find((c) => c.channelNumber - 1 === ch);
+  const channel = channels.find((c) => c.channelNumber - 1 === ch);
   if (!channel) return;
 
   const stateKey = `${mix.slug}:${channel.id}`;

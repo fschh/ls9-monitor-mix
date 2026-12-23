@@ -1,1394 +1,376 @@
 {
   "midi": {
-    "outputPortName": "LS9",
+    "outputPortName": "M7CL",
     "minSendIntervalMs": 40
   },
+  "channels": [
+    {
+      "id": "ch1",
+      "label": "Channel 1",
+      "channelNumber": 1,
+      "visible": true,
+      "color": "#e05252"
+    },
+    {
+      "id": "ch2",
+      "label": "Channel 2",
+      "channelNumber": 2,
+      "visible": false,
+      "color": "#e0954f"
+    },
+    {
+      "id": "ch3",
+      "label": "Channel 3",
+      "channelNumber": 3,
+      "visible": false,
+      "color": "#dbc94a"
+    },
+    {
+      "id": "ch4",
+      "label": "Channel 4",
+      "channelNumber": 4,
+      "visible": false,
+      "color": "#7fbf5f"
+    },
+    {
+      "id": "ch5",
+      "label": "Channel 5",
+      "channelNumber": 5,
+      "visible": true,
+      "color": "#4fbf9f"
+    },
+    {
+      "id": "ch6",
+      "label": "Channel 6",
+      "channelNumber": 6,
+      "visible": false,
+      "color": "#4f9fe0"
+    },
+    {
+      "id": "ch7",
+      "label": "Channel 7",
+      "channelNumber": 7,
+      "visible": true,
+      "color": "#6f7fe0"
+    },
+    {
+      "id": "ch8",
+      "label": "Channel 8",
+      "channelNumber": 8,
+      "visible": true,
+      "color": "#9f5fd0"
+    },
+    {
+      "id": "ch9",
+      "label": "Channel 9",
+      "channelNumber": 9,
+      "visible": true,
+      "color": "#d05fa0"
+    },
+    {
+      "id": "ch10",
+      "label": "Channel 10",
+      "channelNumber": 10,
+      "visible": true,
+      "color": "#8a8a8a"
+    },
+    {
+      "id": "ch11",
+      "label": "Channel 11",
+      "channelNumber": 11,
+      "visible": true,
+      "color": "#e05252"
+    },
+    {
+      "id": "ch12",
+      "label": "Channel 12",
+      "channelNumber": 12,
+      "visible": true,
+      "color": "#e0954f"
+    },
+    {
+      "id": "ch13",
+      "label": "Channel 13",
+      "channelNumber": 13,
+      "visible": true,
+      "color": "#dbc94a"
+    },
+    {
+      "id": "ch14",
+      "label": "Channel 14",
+      "channelNumber": 14,
+      "visible": true,
+      "color": "#7fbf5f"
+    },
+    {
+      "id": "ch15",
+      "label": "Channel 15",
+      "channelNumber": 15,
+      "visible": true,
+      "color": "#4fbf9f"
+    },
+    {
+      "id": "ch16",
+      "label": "Channel 16",
+      "channelNumber": 16,
+      "visible": true,
+      "color": "#4f9fe0"
+    },
+    {
+      "id": "ch17",
+      "label": "Channel 17",
+      "channelNumber": 17,
+      "visible": true,
+      "color": "#6f7fe0"
+    },
+    {
+      "id": "ch18",
+      "label": "Channel 18",
+      "channelNumber": 18,
+      "visible": true,
+      "color": "#9f5fd0"
+    },
+    {
+      "id": "ch19",
+      "label": "Channel 19",
+      "channelNumber": 19,
+      "visible": true,
+      "color": "#d05fa0"
+    },
+    {
+      "id": "ch20",
+      "label": "Channel 20",
+      "channelNumber": 20,
+      "visible": true,
+      "color": "#8a8a8a"
+    },
+    {
+      "id": "ch21",
+      "label": "Channel 21",
+      "channelNumber": 21,
+      "visible": true,
+      "color": "#e05252"
+    },
+    {
+      "id": "ch22",
+      "label": "Channel 22",
+      "channelNumber": 22,
+      "visible": true,
+      "color": "#e0954f"
+    },
+    {
+      "id": "ch23",
+      "label": "Channel 23",
+      "channelNumber": 23,
+      "visible": true,
+      "color": "#dbc94a"
+    },
+    {
+      "id": "ch24",
+      "label": "Channel 24",
+      "channelNumber": 24,
+      "visible": true,
+      "color": "#7fbf5f"
+    },
+    {
+      "id": "ch25",
+      "label": "Channel 25",
+      "channelNumber": 25,
+      "visible": true,
+      "color": "#4fbf9f"
+    },
+    {
+      "id": "ch26",
+      "label": "Channel 26",
+      "channelNumber": 26,
+      "visible": true,
+      "color": "#4f9fe0"
+    },
+    {
+      "id": "ch27",
+      "label": "Channel 27",
+      "channelNumber": 27,
+      "visible": true,
+      "color": "#6f7fe0"
+    },
+    {
+      "id": "ch28",
+      "label": "Channel 28",
+      "channelNumber": 28,
+      "visible": true,
+      "color": "#9f5fd0"
+    },
+    {
+      "id": "ch29",
+      "label": "Channel 29",
+      "channelNumber": 29,
+      "visible": true,
+      "color": "#d05fa0"
+    },
+    {
+      "id": "ch30",
+      "label": "Channel 30",
+      "channelNumber": 30,
+      "visible": true,
+      "color": "#8a8a8a"
+    },
+    {
+      "id": "ch31",
+      "label": "Channel 31",
+      "channelNumber": 31,
+      "visible": true,
+      "color": "#e05252"
+    },
+    {
+      "id": "ch32",
+      "label": "Channel 32",
+      "channelNumber": 32,
+      "visible": true,
+      "color": "#e0954f"
+    },
+    {
+      "id": "ch33",
+      "label": "Channel 33",
+      "channelNumber": 33,
+      "visible": false,
+      "color": "#dbc94a"
+    },
+    {
+      "id": "ch34",
+      "label": "Channel 34",
+      "channelNumber": 34,
+      "visible": false,
+      "color": "#7fbf5f"
+    },
+    {
+      "id": "ch35",
+      "label": "Channel 35",
+      "channelNumber": 35,
+      "visible": false,
+      "color": "#4fbf9f"
+    },
+    {
+      "id": "ch36",
+      "label": "Channel 36",
+      "channelNumber": 36,
+      "visible": false,
+      "color": "#4f9fe0"
+    },
+    {
+      "id": "ch37",
+      "label": "Channel 37",
+      "channelNumber": 37,
+      "visible": false,
+      "color": "#6f7fe0"
+    },
+    {
+      "id": "ch38",
+      "label": "Channel 38",
+      "channelNumber": 38,
+      "visible": false,
+      "color": "#9f5fd0"
+    },
+    {
+      "id": "ch39",
+      "label": "Channel 39",
+      "channelNumber": 39,
+      "visible": false,
+      "color": "#d05fa0"
+    },
+    {
+      "id": "ch40",
+      "label": "Channel 40",
+      "channelNumber": 40,
+      "visible": false,
+      "color": "#8a8a8a"
+    },
+    {
+      "id": "ch41",
+      "label": "Channel 41",
+      "channelNumber": 41,
+      "visible": false,
+      "color": "#e05252"
+    },
+    {
+      "id": "ch42",
+      "label": "Channel 42",
+      "channelNumber": 42,
+      "visible": false,
+      "color": "#e0954f"
+    },
+    {
+      "id": "ch43",
+      "label": "Channel 43",
+      "channelNumber": 43,
+      "visible": false,
+      "color": "#dbc94a"
+    },
+    {
+      "id": "ch44",
+      "label": "Channel 44",
+      "channelNumber": 44,
+      "visible": false,
+      "color": "#7fbf5f"
+    },
+    {
+      "id": "ch45",
+      "label": "Channel 45",
+      "channelNumber": 45,
+      "visible": false,
+      "color": "#4fbf9f"
+    },
+    {
+      "id": "ch46",
+      "label": "Channel 46",
+      "channelNumber": 46,
+      "visible": false,
+      "color": "#4f9fe0"
+    },
+    {
+      "id": "ch47",
+      "label": "Channel 47",
+      "channelNumber": 47,
+      "visible": false,
+      "color": "#6f7fe0"
+    },
+    {
+      "id": "ch48",
+      "label": "Channel 48",
+      "channelNumber": 48,
+      "visible": false,
+      "color": "#9f5fd0"
+    }
+  ],
   "mixes": [
     {
       "slug": "musician-1",
       "musicianName": "Musician 1",
-      "mixNumber": 1,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 1
     },
     {
       "slug": "musician-2",
       "musicianName": "Musician 2",
-      "mixNumber": 2,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 2
     },
     {
       "slug": "musician-3",
       "musicianName": "Musician 3",
-      "mixNumber": 3,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 3
     },
     {
       "slug": "musician-4",
       "musicianName": "Musician 4",
-      "mixNumber": 4,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 4
     },
     {
       "slug": "musician-5",
       "musicianName": "Musician 5",
-      "mixNumber": 5,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 5
     },
     {
       "slug": "musician-6",
       "musicianName": "Musician 6",
-      "mixNumber": 6,
-      "channels": [
-        {
-          "id": "ch1",
-          "label": "Channel 1",
-          "channelNumber": 1,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch2",
-          "label": "Channel 2",
-          "channelNumber": 2,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch3",
-          "label": "Channel 3",
-          "channelNumber": 3,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch4",
-          "label": "Channel 4",
-          "channelNumber": 4,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch5",
-          "label": "Channel 5",
-          "channelNumber": 5,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch6",
-          "label": "Channel 6",
-          "channelNumber": 6,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch7",
-          "label": "Channel 7",
-          "channelNumber": 7,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch8",
-          "label": "Channel 8",
-          "channelNumber": 8,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch9",
-          "label": "Channel 9",
-          "channelNumber": 9,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch10",
-          "label": "Channel 10",
-          "channelNumber": 10,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch11",
-          "label": "Channel 11",
-          "channelNumber": 11,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch12",
-          "label": "Channel 12",
-          "channelNumber": 12,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch13",
-          "label": "Channel 13",
-          "channelNumber": 13,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch14",
-          "label": "Channel 14",
-          "channelNumber": 14,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch15",
-          "label": "Channel 15",
-          "channelNumber": 15,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch16",
-          "label": "Channel 16",
-          "channelNumber": 16,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch17",
-          "label": "Channel 17",
-          "channelNumber": 17,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch18",
-          "label": "Channel 18",
-          "channelNumber": 18,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch19",
-          "label": "Channel 19",
-          "channelNumber": 19,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch20",
-          "label": "Channel 20",
-          "channelNumber": 20,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch21",
-          "label": "Channel 21",
-          "channelNumber": 21,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch22",
-          "label": "Channel 22",
-          "channelNumber": 22,
-          "visible": true,
-          "color": "#e0954f"
-        },
-        {
-          "id": "ch23",
-          "label": "Channel 23",
-          "channelNumber": 23,
-          "visible": true,
-          "color": "#dbc94a"
-        },
-        {
-          "id": "ch24",
-          "label": "Channel 24",
-          "channelNumber": 24,
-          "visible": true,
-          "color": "#7fbf5f"
-        },
-        {
-          "id": "ch25",
-          "label": "Channel 25",
-          "channelNumber": 25,
-          "visible": true,
-          "color": "#4fbf9f"
-        },
-        {
-          "id": "ch26",
-          "label": "Channel 26",
-          "channelNumber": 26,
-          "visible": true,
-          "color": "#4f9fe0"
-        },
-        {
-          "id": "ch27",
-          "label": "Channel 27",
-          "channelNumber": 27,
-          "visible": true,
-          "color": "#6f7fe0"
-        },
-        {
-          "id": "ch28",
-          "label": "Channel 28",
-          "channelNumber": 28,
-          "visible": true,
-          "color": "#9f5fd0"
-        },
-        {
-          "id": "ch29",
-          "label": "Channel 29",
-          "channelNumber": 29,
-          "visible": true,
-          "color": "#d05fa0"
-        },
-        {
-          "id": "ch30",
-          "label": "Channel 30",
-          "channelNumber": 30,
-          "visible": true,
-          "color": "#8a8a8a"
-        },
-        {
-          "id": "ch31",
-          "label": "Channel 31",
-          "channelNumber": 31,
-          "visible": true,
-          "color": "#e05252"
-        },
-        {
-          "id": "ch32",
-          "label": "Channel 32",
-          "channelNumber": 32,
-          "visible": true,
-          "color": "#e0954f"
-        }
-      ]
+      "mixNumber": 6
     }
   ]
 }

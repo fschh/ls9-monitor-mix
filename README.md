@@ -29,12 +29,12 @@ open alternative for the specific "personal monitor mix" use case.
 - Multiple musicians can be connected and mixing at the same time
 - Web-based admin page: add/edit musicians and channels, no need to touch
   JSON by hand
-  - Quick-start scaffolding: pre-fills 6 musicians x 32 channels, just
-    check the "visible" box for the channels that matter to each musician
-    and rename them
+  - Configure the shared 1-48 channel list once; names, colors, and channel
+    visibility are the same for every musician
+  - Quick-start scaffolding: pre-fills 6 musicians and 48 named channels
   - Per-channel color coding (accent bar + tinted fader) for quick visual
     identification
-  - One-click "add missing mixes/channels" helpers
+  - One-click "add missing mixes" helper
   - Export/import the whole configuration as a JSON file
   - Quick copy-to-clipboard links per musician
   - Broadcast a short announcement banner to every connected page in
@@ -103,21 +103,21 @@ Give each musician the URL for their page (or just
 ## Configuration
 
 Open `http://localhost:8080/admin.html` (or from another device on the
-network, `http://<this-PC-IP>:8080/admin.html`). The shipped config
-already has 6 musicians x 32 channels ready to go, **all visible by
-default**:
+network, `http://<this-PC-IP>:8080/admin.html`). The shipped config already has 6 musicians and channels 1-32 visible by
+default (channels 33-48 are available but hidden). Older per-mix channel
+settings are combined on load; if their channel settings differ, the admin
+page shows a migration note before you save the shared list.
 
 1. Adjust each musician's name, URL slug, and MIX bus number
-2. Uncheck **Visible** on the channels that shouldn't show up on their
-   phone (easier to hide the few that don't apply than to check 32 boxes)
-3. Rename the channels that matter (`Channel 5` → `Kick drum`, etc.)
-4. Hit **Save** — takes effect immediately, no restart needed
+2. In **Shared channels**, rename the channels (`Channel 5` → `Kick drum`)
+   and uncheck **Show** for channels that should not appear on any page
+3. Hit **Save** — names and channel selection apply to every mix, and open
+   musician pages reload automatically
 
-Use the **quick settings** at the top to add more mixes/channels than the
-default 6x32 (never destructive — only adds what's missing; tested with up
-to 64 channels per mix without issue). Pick a color per channel if you
-like. See [`README.fr.md`](README.fr.md) or the inline `config.json`
-fields for the full reference if you'd rather edit the file directly.
+Use **quick settings** at the top to add missing mixes. Pick a color per
+channel if you like. See [`README.fr.md`](README.fr.md) or the inline
+`config.json` fields for the full reference if you'd rather edit the file
+directly.
 
 ## Known limitations
 
