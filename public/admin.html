@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Configuration - LS9 Headphone Mix</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<header>
+  <h1>Configuration</h1>
+  <a href="/" class="back-link">&larr; Mix list</a>
+</header>
+<main class="admin">
+  <section class="panel" id="midi-panel">
+    <h2>MIDI</h2>
+    <label>
+      Output port name
+      <input type="text" id="midi-port" placeholder="LS9" />
+    </label>
+    <label>
+      Minimum interval between sends (ms)
+      <input type="number" id="midi-interval" min="0" step="10" />
+    </label>
+    <label>
+      MIDI-OX log file (optional - enables syncing from the console)
+      <input type="text" id="midi-midiox-log" placeholder="C:\Users\...\midiox-log.txt" />
+    </label>
+    <label>
+      OR virtual MIDI listen port (optional, takes priority over the log if filled in - e.g. loopMIDI)
+      <input type="text" id="midi-listen-port" placeholder="LS9-Bridge" />
+    </label>
+  </section>
+
+  <section class="panel" id="announcement-panel">
+    <h2>Announcement</h2>
+    <p class="hint">Shown as a banner on every open musician page, in real time. Leave empty and send to clear it.</p>
+    <label>
+      Message
+      <input type="text" id="announcement-text" placeholder="10 min break - back at 3:30pm" maxlength="200" />
+    </label>
+    <button type="button" id="send-announcement-btn" class="secondary-btn">Send to musicians</button>
+    <span id="announcement-status" class="hint"></span>
+  </section>
+
+  <section class="panel" id="quick-settings-panel">
+    <h2>Quick settings</h2>
+    <p class="hint">These buttons ADD what's missing - they never delete an existing mix or channel. Remove extras by hand if you need fewer.</p>
+    <div class="mix-fields">
+      <label>
+        Number of mixes to manage (1-16)
+        <input type="number" id="quick-mix-count" min="1" max="16" value="6" />
+      </label>
+      <label>
+        Channels per mix
+        <input type="number" id="quick-channel-count" min="1" max="64" value="32" />
+      </label>
+    </div>
+    <div class="quick-actions">
+      <button type="button" id="quick-add-mixes-btn" class="secondary-btn">Add missing mixes</button>
+      <button type="button" id="quick-add-channels-btn" class="secondary-btn">Add missing channels (all mixes)</button>
+    </div>
+  </section>
+
+  <section id="mixes-container"></section>
+
+  <button type="button" id="add-mix-btn" class="secondary-btn">+ Add a musician</button>
+
+  <div class="save-bar">
+    <span id="save-status"></span>
+    <button type="button" id="save-btn" class="primary-btn">Save</button>
+  </div>
+
+  <section class="panel" id="links-panel">
+    <h2>Musician links</h2>
+    <div id="links-list"></div>
+  </section>
+
+  <section class="panel" id="backup-panel">
+    <h2>Backup</h2>
+    <div class="quick-actions">
+      <button type="button" id="export-btn" class="secondary-btn">Download config (.json)</button>
+      <label class="secondary-btn" style="cursor:pointer">
+        Import a config
+        <input type="file" id="import-input" accept="application/json" style="display:none" />
+      </label>
+    </div>
+    <span id="backup-status" class="hint"></span>
+  </section>
+</main>
+
+<template id="mix-template">
+  <section class="panel mix-panel">
+    <div class="mix-header">
+      <input type="text" class="mix-musicianName" placeholder="Musician name" />
+      <button type="button" class="danger-btn remove-mix-btn">Delete this mix</button>
+    </div>
+    <div class="mix-fields">
+      <label>
+        Slug (URL)
+        <input type="text" class="mix-slug" placeholder="drummer" />
+      </label>
+      <label>
+        MIX bus number
+        <input type="number" class="mix-mixNumber" min="1" />
+      </label>
+      <label>
+        busOverride (rare, leave blank otherwise)
+        <input type="number" class="mix-busOverride" min="0" max="127" />
+      </label>
+    </div>
+    <table class="channels-table">
+      <thead>
+        <tr><th></th><th>Visible</th><th>Display name</th><th>Console channel number</th><th></th></tr>
+      </thead>
+      <tbody class="channels-body"></tbody>
+    </table>
+    <button type="button" class="secondary-btn add-channel-btn">+ Add a channel</button>
+  </section>
+</template>
+
+<template id="channel-row-template">
+  <tr>
+    <td><input type="color" class="ch-color" /></td>
+    <td class="ch-visible-cell"><input type="checkbox" class="ch-visible" /></td>
+    <td><input type="text" class="ch-label" placeholder="Kick drum" /></td>
+    <td><input type="number" class="ch-channelNumber" min="1" /></td>
+    <td><button type="button" class="danger-btn remove-channel-btn">&times;</button></td>
+  </tr>
+</template>
+
+<script src="admin.js"></script>
+</body>
+</html>
